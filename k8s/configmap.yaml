@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sentinel-demo-config
+  namespace: sentinel-demo-good
+  labels:
+    app.kubernetes.io/name: sentinel-demo
+data:
+  PORT: "8000"
+  ENV: "production"
+  JWT_ALGORITHM: "HS256"
+  ACCESS_TOKEN_EXPIRE_MINUTES: "30"
+  LOG_LEVEL: "info"

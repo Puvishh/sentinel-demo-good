@@ -18,6 +18,15 @@ spec:
       containers:
       - name: app
         image: sentinel-demo-service:1.0.0
+        env:
+        - name: JWT_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: sentinel-demo-secret
+              key: JWT_SECRET_KEY
+        envFrom:
+        - configMapRef:
+            name: sentinel-demo-config
         ports:
         - containerPort: 8000
           name: http
