@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sentinel-demo-network-policy
+  namespace: sentinel-demo-good
+  labels:
+    app.kubernetes.io/name: sentinel-demo
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: sentinel-demo
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector: {}
+  - ports:
+    - protocol: TCP
+      port: 8000
+  egress:
+  - to:
+    - namespaceSelector: {}
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: sentinel-demo-reader-binding
+  namespace: sentinel-demo-good
+  labels:
+    app.kubernetes.io/name: sentinel-demo
+subjects:
+- kind: ServiceAccount
+  name: sentinel-demo-sa
+  namespace: sentinel-demo-good
+roleRef:
+  kind: Role
+  name: sentinel-demo-reader
+  apiGroup: rbac.authorization.k8s.io
