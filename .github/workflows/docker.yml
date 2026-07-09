@@ -1,0 +1,22 @@
+name: Docker Image Pipeline
+on:
+  push:
+    branches: [ main, develop ]
+    tags: [ 'v*' ]
+jobs:
+  build-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build Docker Image
+      run: |
+        docker build -t sentinel-demo-service:${{ github.sha }} .
+    - name: Run Trivy Security Scan
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: 'sentinel-demo-service:${{ github.sha }}'
+        format: 'table'
+        exit-code: '0'
+        ignore-unfixed: true
+        vuln-type: 'os,library'
+        severity: 'CRITICAL,HIGH'
