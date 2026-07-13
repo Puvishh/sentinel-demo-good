@@ -81,6 +81,6 @@ def readiness_check():
 @app.get("/version", tags=["Diagnostics"])
 def get_version():
     return {
-        "version": "1.0.0",
+        "version": "1.0.0-release",
         "environment": os.getenv("ENV", "production")
     }
