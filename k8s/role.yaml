@@ -1,0 +1,11 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: sentinel-demo-reader
+  namespace: sentinel-demo-good
+  labels:
+    app.kubernetes.io/name: sentinel-demo
+rules:
+- apiGroups: [""]
+  resources: ["configmaps", "pods"]
+  verbs: ["get", "list", "watch"]

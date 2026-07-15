@@ -1,0 +1,27 @@
+name: Release Pipeline
+on:
+  push:
+    tags:
+      - 'v*'
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build Docker Image
+      run: |
+        docker build -t sentinel-demo-service:${{ github.ref_name }} .
+    - name: Upload Build Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: k8s-manifests
+        path: k8s/
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v2
+      with:
+        name: Release ${{ github.ref_name }}
+        draft: false
+        prerelease: false
+        generate_release_notes: true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
