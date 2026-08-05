@@ -1,15 +1,15 @@
-FROM python:3.11-slim AS builder
+FROM python:3.11.9-slim AS builder
 WORKDIR /build
 RUN apt-get update && apt-get install -y --no-install-recommends     build-essential     && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
-FROM python:3.11-slim AS runner
+FROM python:3.11.9-slim AS runner
 RUN groupadd -g 10001 appgroup &&     useradd -r -u 10001 -g appgroup -d /app -s /sbin/nologin -c "Application User" appuser
 WORKDIR /app
-COPY --from=builder /root/.local /home/appuser/.local
+COPY --chown=appuser:appgroup --from=builder /root/.local /app/.local
 COPY --chown=appuser:appgroup app/ /app/app/
-ENV PATH=/home/appuser/.local/bin:$PATH
+ENV PATH=/app/.local/bin:$PATH
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PORT=8000

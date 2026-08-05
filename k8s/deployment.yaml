@@ -48,6 +48,13 @@ spec:
         ports:
         - containerPort: 8000
           name: http
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          failureThreshold: 6
         livenessProbe:
           httpGet:
             path: /health
@@ -77,6 +84,22 @@ spec:
             secretKeyRef:
               name: sentinel-demo-secret
               key: JWT_SECRET_KEY
+        - name: DB_HOST
+          value: database-service
+        - name: DB_PORT
+          value: "5432"
+        - name: DB_NAME
+          value: sentinel_demo
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: database-secret
+              key: username
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: database-secret
+              key: password
         envFrom:
         - configMapRef:
             name: sentinel-demo-config
